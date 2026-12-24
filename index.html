@@ -95,7 +95,7 @@
           <p class="err" id="email-err"></p>
         </div>
         <div>
-          <label for="order_number">מספר הזמנה <span class="opt">(אם יש)</span></label>
+          <label for="order_number">מספר הזמנה או משלוח <span class="opt">(אם יש)</span></label>
           <input id="order_number" name="order_number" maxlength="40" autocomplete="off">
         </div>
 
@@ -104,11 +104,14 @@
           <select id="topic" name="topic" required aria-describedby="topic-err">
             <option value="">בחירת נושא</option>
             <option>מוצר פגום</option>
+            <option>תקלה טכנית במוצר</option>
             <option>החזרת מוצר או זיכוי</option>
             <option>טעות במשלוח או פריט חסר</option>
             <option>בירור מצב הזמנה</option>
             <option>חשבונית ותשלום</option>
-            <option>הצעת מחיר או שאלה על מוצר</option>
+            <option>בקשה להצעת מחיר</option>
+            <option>אישור הצעת מחיר</option>
+            <option>שאלה על מוצר</option>
             <option>אחר</option>
           </select>
           <p class="err" id="topic-err"></p>
