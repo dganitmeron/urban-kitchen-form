@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>אורבן-קיטשן | פנייה לשירות הלקוחות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --ink: #16302f; --muted: #536765; --brand: #0f5c57; --brand-dark: #0a4541;
+    --accent: #f2a93b; --line: #8a9c9a; --bg: #eaf1f0; --card: #fff; --error: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 Rubik, Arial, sans-serif; }
+  header { background: var(--brand); color: #fff; padding: 2rem 1rem 5rem; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .logo { font-weight: 700; font-size: 1.1rem; }
+  .logo span { color: var(--accent); }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.2; margin: 1.25rem 0 .5rem; }
+  header p { margin: 0; max-width: 32em; }
+  main { padding: 0 1rem 2rem; margin-top: -3.25rem; }
+  .card { background: var(--card); border-radius: 14px; padding: clamp(1.25rem, 5vw, 2.25rem); box-shadow: 0 6px 24px rgb(15 60 57 / .12); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
+  label, legend { font-weight: 500; display: block; margin-bottom: .35rem; padding: 0; }
+  .opt, .hint { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .hint { margin: .35rem 0 0; }
+  input, select, textarea { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .65rem .75rem; min-height: 46px; }
+  textarea { min-height: 130px; resize: vertical; }
+  input[type=tel], input[type=email] { direction: ltr; text-align: right; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  [aria-invalid=true] { border-color: var(--error); border-width: 2px; }
+  .err { color: var(--error); font-size: .9rem; margin: .3rem 0 0; }
+  .err:empty { display: none; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .choices label { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .choices label:has(:checked) { border-color: var(--brand); background: #e3f0ee; box-shadow: inset 0 0 0 1px var(--brand); }
+  .choices input { width: 1.1rem; min-height: 0; height: 1.1rem; margin: 0; accent-color: var(--brand); flex: none; }
+  button { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 8px; padding: .8rem 1.5rem; min-height: 50px; background: var(--brand); color: #fff; width: 100%; }
+  button:hover { background: var(--brand-dark); }
+  button:disabled { opacity: .65; cursor: progress; }
+  .status { background: #fcebea; color: var(--error); border-radius: 8px; padding: .75rem 1rem; margin: 0; }
+  .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #success h2 { margin: 0 0 .5rem; }
+  #success button { margin-top: 1rem; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 1rem 2rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">אורבן<span>-</span>קיטשן</div>
+    <h1>איך אפשר לעזור?</h1>
+    <p>ממלאים פעם אחת, וכל הפרטים מגיעים יחד לצוות השירות, כולל תמונה של המוצר.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap card">
+    <form id="form" novalidate>
+      <div class="grid">
+        <fieldset class="full">
+          <legend>סוג לקוח</legend>
+          <div class="choices">
+            <label><input type="radio" name="customer_type" value="פרטי" checked> לקוח פרטי</label>
+            <label><input type="radio" name="customer_type" value="עסקי"> לקוח עסקי</label>
+          </div>
+        </fieldset>
+
+        <div class="full" id="companyRow" hidden>
+          <label for="company">שם העסק</label>
+          <input id="company" name="company" maxlength="100" autocomplete="organization" aria-describedby="company-err">
+          <p class="err" id="company-err"></p>
+        </div>
+
+        <div>
+          <label for="full_name">שם מלא</label>
+          <input id="full_name" name="full_name" required maxlength="80" autocomplete="name" aria-describedby="full_name-err">
+          <p class="err" id="full_name-err"></p>
+        </div>
+        <div>
+          <label for="phone">טלפון</label>
+          <input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" aria-describedby="phone-err">
+          <p class="err" id="phone-err"></p>
+        </div>
+        <div>
+          <label for="email">אימייל</label>
+          <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" aria-describedby="email-err">
+          <p class="err" id="email-err"></p>
+        </div>
+        <div>
+          <label for="order_number">מספר הזמנה <span class="opt">(אם יש)</span></label>
+          <input id="order_number" name="order_number" maxlength="40" autocomplete="off">
+        </div>
+
+        <div class="full">
+          <label for="topic">נושא הפנייה</label>
+          <select id="topic" name="topic" required aria-describedby="topic-err">
+            <option value="">בחירת נושא</option>
+            <option>מוצר פגום</option>
+            <option>החזרת מוצר או זיכוי</option>
+            <option>טעות במשלוח או פריט חסר</option>
+            <option>בירור מצב הזמנה</option>
+            <option>חשבונית ותשלום</option>
+            <option>הצעת מחיר או שאלה על מוצר</option>
+            <option>אחר</option>
+          </select>
+          <p class="err" id="topic-err"></p>
+        </div>
+
+        <div class="full">
+          <label for="message">פירוט הפנייה</label>
+          <textarea id="message" name="message" required minlength="10" maxlength="2000" aria-describedby="message-err"></textarea>
+          <p class="err" id="message-err"></p>
+        </div>
+
+        <div class="full">
+          <label for="photo">תמונה <span class="opt">(לא חובה)</span></label>
+          <input id="photo" type="file" accept="image/*" aria-describedby="photo-hint photo-err">
+          <p class="hint" id="photo-hint">במוצר פגום או במשלוח שגוי, תמונה עוזרת לנו לטפל מהר יותר.</p>
+          <p class="err" id="photo-err"></p>
+        </div>
+
+        <!-- מלכודת בוטים: שדה שמשתמשים אמיתיים לא רואים -->
+        <div class="trap" aria-hidden="true">
+          <label for="contact_ref">נא להשאיר ריק</label>
+          <input id="contact_ref" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="full" id="turnstile" hidden></div>
+        <p class="status full" id="status" role="alert" hidden></p>
+        <div class="full">
+          <button id="submit" type="submit">שליחת הפנייה</button>
+          <p class="hint">הפרטים ישמשו לטיפול בפנייה בלבד. אין לשלוח פרטי אשראי.</p>
+        </div>
+      </div>
+    </form>
+
+    <div id="success" tabindex="-1" hidden>
+      <h2>הפנייה נשלחה</h2>
+      <p>תודה! מספר הפנייה שלך הוא <strong id="reqId" dir="ltr"></strong>. כדאי לשמור אותו להמשך הטיפול.</p>
+      <button type="button" id="again">שליחת פנייה נוספת</button>
+    </div>
+  </div>
+</main>
+<footer>פרויקט לימודי. אורבן-קיטשן היא חברה לדוגמה.</footer>
+
+<script>
+// ===== הגדרות =====
+const WEBHOOK_URL = "https://hook.eu1.make.com/qao1vooins6q87f5sgo2u6011vn8eaji";        // כתובת הוובהוק של Make
+const TURNSTILE_SITE_KEY = ""; // מפתח ציבורי של Cloudflare Turnstile (לא חובה)
+// המפתח הסודי של Turnstile נשמר רק ב-Make, לעולם לא בקובץ הזה.
+
+const MIN_FILL_MS = 3000;       // מילוי מהיר מזה נחשב לבוט
+const COOLDOWN_MS = 30000;      // המתנה בין שליחות מאותו דפדפן
+const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
+
+const $ = id => document.getElementById(id);
+const form = $("form");
+let openedAt = Date.now();
+let lastSent = 0;
+let widgetId = null;
+
+const isBusiness = () => form.elements.customer_type.value === "עסקי";
+
+form.querySelectorAll("[name=customer_type]").forEach(r =>
+  r.addEventListener("change", () => { $("companyRow").hidden = !isBusiness(); }));
+
+const rules = {
+  company: v => isBusiness() && !v ? "יש למלא את שם העסק" : "",
+  full_name: v => v.length < 2 ? "יש למלא שם מלא" : "",
+  phone: v => /^\+?[\d\s()-]+$/.test(v) && /^\d{9,15}$/.test(v.replace(/\D/g, "")) ? "" : "יש למלא מספר טלפון תקין",
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "יש למלא כתובת אימייל תקינה",
+  topic: v => v ? "" : "יש לבחור נושא",
+  message: v => v.length < 10 ? "יש לפרט קצת יותר (לפחות 10 תווים)" : ""
+};
+
+function check(id) {
+  const msg = rules[id]($(id).value.trim());
+  $(id + "-err").textContent = msg;
+  $(id).setAttribute("aria-invalid", String(Boolean(msg)));
+  return !msg;
+}
+Object.keys(rules).forEach(id => {
+  const recheck = () => { if ($(id).getAttribute("aria-invalid") === "true") check(id); };
+  $(id).addEventListener("input", recheck);
+  $(id).addEventListener("change", recheck);
+});
+
+function showStatus(msg) {
+  $("status").textContent = msg;
+  $("status").hidden = !msg;
+}
+
+// מקטין תמונות מהנייד לפני השליחה
+async function preparePhoto(file) {
+  if (!file.type.startsWith("image/")) throw new Error("photo");
+  let result = file;
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bmp.width * scale));
+    canvas.height = Math.max(1, Math.round(bmp.height * scale));
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82));
+    if (blob) result = new File([blob], "photo.jpg", { type: "image/jpeg" });
+  } catch { /* פורמט שהדפדפן לא מפענח: נשלח המקור אם הגודל מתאים */ }
+  if (result.size > MAX_PHOTO_BYTES) throw new Error("photo");
+  return result;
+}
+
+if (TURNSTILE_SITE_KEY) {
+  window.onTurnstileLoad = () => {
+    $("turnstile").hidden = false;
+    widgetId = turnstile.render("#turnstile", { sitekey: TURNSTILE_SITE_KEY, language: "he" });
+  };
+  const s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit";
+  s.async = true;
+  document.head.append(s);
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  showStatus("");
+  $("photo-err").textContent = "";
+
+  const bad = Object.keys(rules).filter(id => !check(id));
+  if (bad.length) { $(bad[0]).focus(); return; }
+
+  if (!WEBHOOK_URL) return showStatus("הטופס עדיין לא מחובר לקבלת פניות.");
+  if ($("contact_ref").value || Date.now() - openedAt < MIN_FILL_MS)
+    return showStatus("לא הצלחנו לאמת את השליחה. יש להמתין כמה שניות ולנסות שוב.");
+  if (Date.now() - lastSent < COOLDOWN_MS)
+    return showStatus("הפנייה הקודמת כבר נשלחה. אפשר לשלוח פנייה נוספת בעוד חצי דקה.");
+
+  const token = widgetId !== null ? turnstile.getResponse(widgetId) : "";
+  if (TURNSTILE_SITE_KEY && !token) return showStatus("יש להשלים את אימות האבטחה ולנסות שוב.");
+
+  const btn = $("submit");
+  btn.disabled = true;
+  btn.textContent = "שולח...";
+  try {
+    const requestId = "UK-" + Date.now().toString(36).toUpperCase();
+    const data = new FormData();
+    data.append("request_id", requestId);
+    data.append("submitted_at", new Date().toISOString());
+    data.append("customer_type", form.elements.customer_type.value);
+    data.append("company", isBusiness() ? $("company").value.trim() : "");
+    for (const id of ["full_name", "phone", "email", "order_number", "topic", "message"])
+      data.append(id, $(id).value.trim());
+    const photo = $("photo").files[0];
+    data.append("has_photo", photo ? "true" : "false");
+    if (photo) data.append("photo", await preparePhoto(photo));
+    if (token) data.append("turnstile_token", token);
+
+    const res = await fetch(WEBHOOK_URL, { method: "POST", body: data, signal: AbortSignal.timeout(45000) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+
+    lastSent = Date.now();
+    $("reqId").textContent = requestId;
+    form.hidden = true;
+    $("success").hidden = false;
+    $("success").focus();
+  } catch (err) {
+    if (err.message === "photo") {
+      $("photo-err").textContent = "לא ניתן לשלוח את הקובץ. יש לבחור תמונה עד 4MB.";
+      $("photo").focus();
+    } else {
+      showStatus("לא קיבלנו אישור שהפנייה נשלחה. הפרטים נשמרו בטופס, ואפשר לנסות שוב.");
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "שליחת הפנייה";
+    if (widgetId !== null) turnstile.reset(widgetId);
+  }
+});
+
+$("again").addEventListener("click", () => {
+  form.reset();
+  $("companyRow").hidden = true;
+  $("success").hidden = true;
+  form.hidden = false;
+  openedAt = Date.now();
+  $("full_name").focus();
+});
+</script>
+</body>
+</html>
