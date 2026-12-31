@@ -23,20 +23,20 @@
   .page { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
 
   header { background: var(--brand); color: #fff; overflow: hidden; }
-  header .page { display: grid; grid-template-columns: 1fr 380px; gap: 2rem; align-items: start; }
+  .rail { display: none; }
   .intro { padding: 2rem 0 2.75rem; }
   .logo { font-weight: 700; font-size: 1.15rem; }
   .logo span { color: var(--accent); }
   h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.15; margin: 1.5rem 0 .75rem; text-wrap: balance; }
   .intro p { font-size: 1.1rem; max-width: 32em; }
-  .rail { width: 100%; height: auto; display: block; margin-top: 1.25rem; }
 
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 2.5rem; align-items: start; padding-top: 2rem; padding-bottom: 3rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; padding-top: 2rem; padding-bottom: 3rem; }
   .card { background: #fff; border-radius: 14px; padding: clamp(1.25rem, 4vw, 2.25rem); }
   .part { padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--rule); }
   .part h2 { font-size: 1.35rem; line-height: 1.3; margin-bottom: 1.1rem; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .full { grid-column: 1 / -1; }
+  .last .part { border: 0; margin-bottom: 0; }
 
   fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   label, legend { font-weight: 500; padding: 0; }
@@ -83,14 +83,6 @@
   .alert a { color: inherit; }
   .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-  aside h2 { font-size: 1.1rem; margin-bottom: .9rem; }
-  aside section + section { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid #c6d4d2; }
-  .steps { list-style: none; padding: 0; counter-reset: s; }
-  .steps li { counter-increment: s; position: relative; padding-inline-start: 2.6rem; }
-  .steps li + li { margin-top: 1rem; }
-  .steps li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); font-weight: 700; display: grid; place-items: center; line-height: 1; }
-  .steps strong { display: block; font-weight: 500; }
-  aside p, .steps span { color: var(--muted); }
 
   #success h2 { font-size: 1.7rem; line-height: 1.25; }
   .ref { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; background: var(--tint); border-radius: 8px; padding: .8rem 1.1rem; margin: 1.1rem 0; }
@@ -99,16 +91,56 @@
   footer { text-align: center; color: var(--muted); font-size: .925rem; padding: 0 1rem 2rem; }
 
   @media (max-width: 860px) {
-    header .page { grid-template-columns: 1fr; gap: 0; }
     .intro { padding: 1.25rem 0 1.5rem; }
     h1 { margin-top: 1rem; }
-    .rail { display: none; }
-    .layout { grid-template-columns: 1fr; gap: 2rem; padding-top: 1rem; }
+    .layout { padding-top: 1rem; }
   }
   @media (max-width: 540px) {
     .grid { grid-template-columns: 1fr; }
     .topics .choice { flex: 1 1 100%; }
   }
+  /* מחשב: כל הטופס במסך אחד, בשלושה טורים */
+  @media (min-width: 861px) {
+    body { font-size: .9375rem; line-height: 1.4; }
+    .page { max-width: 1280px; }
+    .intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.5rem; padding: .5rem 0; }
+    header .page { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .rail { display: block; flex: none; height: 72px; width: auto; margin-top: -4px; }
+    h1 { font-size: 1.3rem; margin: 0; }
+    .intro p { font-size: .9375rem; }
+    .layout { padding-top: .75rem; padding-bottom: .5rem; }
+    .card { padding: 1rem 1.25rem; }
+    .cols { display: grid; grid-template-columns: 1.05fr 1fr 1fr; }
+    .cols > * { padding: 0 1.25rem; min-width: 0; }
+    .cols > :first-child { padding-inline-start: 0; }
+    .cols > :last-child { padding-inline-end: 0; }
+    .part { margin: 0; border: 0; }
+    .cols > * + * { border-inline-start: 1px solid var(--rule); }
+    .last .part { padding: 0 0 .8rem; }
+    .part h2 { font-size: 1.1rem; margin-bottom: .6rem; }
+    .grid { gap: .6rem .75rem; }
+    .field > label, legend { margin-bottom: .2rem; }
+    .opt, .hint, .notes { font-size: .85rem; }
+    .hint { margin-bottom: .2rem; }
+    input, textarea { padding: .4rem .65rem; min-height: 40px; }
+    textarea { min-height: 112px; }
+    .group + .group { margin-top: .7rem; }
+    .group h3 { font-size: .9rem; margin-bottom: .3rem; }
+    .topics .choices { display: grid; grid-template-columns: 1fr 1fr; }
+    .choices { gap: .4rem; }
+    .choice { min-height: 40px; padding: .3rem .65rem; line-height: 1.2; }
+    .two .choice { flex-basis: 100px; }
+    .file { min-height: 48px; padding: .4rem .65rem; }
+    .file img { width: 34px; height: 34px; }
+    .link { padding: .2rem; min-height: 32px; }
+    .btn { min-height: 46px; padding: .5rem 1rem; }
+    .notes { margin-top: .5rem; }
+    .err { font-size: .85rem; margin-top: .15rem; }
+    .alert { padding: .5rem .9rem; margin-bottom: .75rem; }
+    .alert ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+    footer { font-size: .8rem; padding-bottom: .5rem; }
+  }
+  @media (min-width: 861px) and (min-height: 700px) { .rail { height: 116px; } }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
@@ -142,6 +174,7 @@
         <ul id="summaryList"></ul>
       </div>
 
+      <div class="cols">
       <section class="part">
         <fieldset id="topic" aria-describedby="topic-err" tabindex="-1">
           <legend class="trap">נושא הפנייה</legend>
@@ -198,7 +231,8 @@
         </div>
       </section>
 
-      <section class="part" style="border:0;margin-bottom:0">
+      <div class="last">
+      <section class="part">
         <h2>איך נחזור אליך?</h2>
         <div class="grid">
           <fieldset class="full two" id="customer_type" aria-describedby="customer_type-err" tabindex="-1">
@@ -240,6 +274,8 @@
       <p class="alert" id="status" role="alert" hidden></p>
       <button class="btn" id="submit" type="submit">שליחת הפנייה</button>
       <p class="notes">הפנייה מנותחת בעזרת AI, ונציג אנושי מאשר כל תשובה. הפרטים ישמשו לטיפול בפנייה בלבד. אין לשלוח פרטי אשראי.</p>
+      </div>
+      </div>
     </form>
 
     <div id="success" tabindex="-1" hidden>
@@ -250,20 +286,6 @@
     </div>
   </main>
 
-  <aside>
-    <section>
-      <h2>מה קורה אחרי השליחה</h2>
-      <ol class="steps">
-        <li><strong>מקבלים מספר פנייה</strong><span>הוא מופיע על המסך מיד.</span></li>
-        <li><strong>הפנייה ממוינת</strong><span>AI מזהה את הנושא ומכין טיוטה לנציג.</span></li>
-        <li><strong>נציג חוזר אליך</strong><span>אדם בודק ומאשר כל תשובה.</span></li>
-      </ol>
-    </section>
-    <section>
-      <h2>על אורבן-קיטשן</h2>
-      <p>מאז 2016 אנחנו מספקים ציוד מטבח מקצועי, מסכיני שף ועד מעבדי מזון תעשייתיים. המרכז הלוגיסטי בקיסריה והמשרדים בתל אביב.</p>
-    </section>
-  </aside>
 </div>
 <footer>פרויקט לימודי. אורבן-קיטשן היא חברה לדוגמה.</footer>
 
