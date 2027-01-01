@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>מחשבון ROI אורבן-קיטשן</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f1d);--ink:light-dark(#16302f,#e9f3f1);--soft:light-dark(#536765,#a9c0bd);--line:light-dark(#cbdad8,#2c4a47);--field:light-dark(#fff,#12302d);--key:light-dark(#0f5c57,#7fcac2);--warn:light-dark(#8a2a12,#ffb59e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.top{background:#0f5c57;color:#fff}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h2{font-size:22px;margin:0 0 14px}p{margin:0}
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 48px;margin-top:24px;align-items:end}
+.big{font-size:clamp(64px,10vw,124px);font-weight:800;line-height:1;color:#f7b754}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin:20px 0 0}dt{font-size:15px;color:#d3e6e3}dd{margin:0;font-size:24px;font-weight:700}
+svg{display:block;width:100%;height:270px;direction:ltr}svg text{fill:#fff;font:13px Rubik,Arial}
+#read{min-height:24px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:500 16px Rubik,Arial;min-height:44px;padding:8px 18px;border:1.5px solid var(--key);border-radius:8px;background:none;color:var(--key);cursor:pointer}
+button[aria-pressed=true]{background:#f2a93b;border-color:#f2a93b;color:#16302f}
+:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:30px}
+fieldset{border:0;margin:0;padding:0}legend{font-size:22px;font-weight:700;padding:0;margin-bottom:12px}
+.f{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.f span{color:var(--soft);font-size:15px}.v{display:flex;align-items:center;gap:8px}
+.v input{width:96px;min-height:44px;font:500 16px Rubik,Arial;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);direction:ltr;text-align:right}.v span{width:58px}
+input[type=range]{grid-column:1/-1;width:100%;height:28px;accent-color:#0f8a80;margin:0}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:500}.ck input{width:22px;height:22px;accent-color:#0f8a80}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 48px;align-items:start;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:7px 0 7px 12px;border-top:1px solid var(--line)}td:last-child{white-space:nowrap}tr.t{font-weight:700}.warn{color:var(--warn);font-weight:500;font-size:15px}.warn:empty{display:none}.sp{flex:1}.goal h2{margin:0}#be{font-weight:500}
+.goal{background:light-dark(#eaf1f0,#12302d)}.track{position:relative;height:34px;background:light-dark(#cbdcd9,#28504b);border-radius:6px;margin:12px 0 6px}
+.track div{height:100%;background:#f2a93b;border-radius:6px;max-width:100%}.track i{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+ul{margin:0;padding-inline-start:20px;max-width:75ch}li{margin:6px 0}
+#bar{display:none}
+@media(max-width:960px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.res,.groups{grid-template-columns:minmax(0,1fr)}#bar{display:flex;justify-content:space-between;position:sticky;bottom:0;background:#0a4541;color:#fff;padding:12px 16px;font-weight:700}}
+@media(min-width:900px){
+.band{padding-block:9px}.top{padding-block:12px}h1{font-size:26px;display:inline;margin-inline-end:16px}header p{display:inline-block}
+.res{grid-template-columns:auto auto minmax(0,1fr);gap:0 44px;margin-top:6px;align-items:center}.res>div:first-child{display:contents}
+.rb{grid-row:1}.big{font-size:clamp(56px,6.4vw,84px)}dl{margin:0;gap:8px 28px}dt{font-size:14px}dd{font-size:21px;line-height:1.2;white-space:nowrap}svg{height:94px}.res p,#read{display:block;min-height:0;font-size:14px;line-height:1.35}
+button{min-height:34px;padding:3px 14px;font-size:15px}
+.groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:8px}legend{font-size:18px;margin-bottom:3px}
+.f{padding:1px 0}.f label{font-size:15px}.v input{min-height:27px;height:27px;width:84px;padding:0 8px;font-size:15px;border-radius:6px}.ck{min-height:28px;border-top:1px solid var(--line)}.ck input{width:18px;height:18px;margin:0}fieldset{position:relative}.ck{position:absolute;top:-29px;inset-inline-end:0;border:0!important;min-height:26px!important;font-size:15px}
+.goal .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center}.goal h2{font-size:17px}.goal .track{height:18px;margin:4px 0}.goal .track i{top:-4px;bottom:-4px}#be{font-size:15px}
+#notes{padding-block:24px}}
+</style></head><body>
+<header class="band top"><div class="in"><h1>כמה תחזיר האוטומציה של פניות השירות?</h1><p>אורבן-קיטשן. משנים את הנתונים למטה, והתוצאה מתעדכנת מיד.</p>
+<div class="res"><div><div class="rb"><div id="roiL">ROI</div><div class="big" id="roi"></div></div>
+<dl><div><dt>חיסכון נקי</dt><dd id="net"></dd></div><div><dt>החזר השקעה</dt><dd id="pay"></dd></div><div><dt>חיסכון בתקופה</dt><dd id="sav"></dd></div><div><dt>עלות בתקופה</dt><dd id="cost"></dd></div></dl></div>
+<div><p><b>חיסכון נקי שהצטבר בסוף כל חודש (₪)</b></p><svg id="ch" role="img" aria-label="חיסכון נקי מצטבר לפי חודש"></svg><p id="read"></p></div></div></div></header>
+<main><section class="band"><div class="in"><div class="row"><div class="row" id="pre"></div><span class="sp"></span><span id="msg" role="status"></span><button id="copy">העתקת סיכום</button><button id="reset">איפוס</button><button id="info" aria-expanded="false" aria-controls="notes">הסבר והנחות</button></div><div class="groups" id="groups"></div>
+</div></section>
+<section class="band goal"><div class="in"><h2 id="gT"></h2><div class="track" aria-hidden="true"><div id="gB"></div><i id="gM"></i></div><p id="be"></p></div></section>
+<section class="band" id="notes" hidden><div class="in"><h2>איך לקרוא את התוצאה</h2><ul>
+<li id="gS"></li>
+<li>ROI הוא החיסכון בתקופה פחות העלות, חלקי העלות.</li>
+<li>זו תחזית ולא תוצאה. נתוני הפתיחה על פניות ומשלוחים מבוססים על תיק הלקוח, וזמן הטיפול ושיעור הטעויות אחרי השינוי הם יעדים.</li>
+<li>שעות ההקמה והתחזוקה, התעריף ועלות המנויים הם הנחות. כדאי להחליף אותם בהצעת מחיר בפועל.</li>
+<li>שעות שנחסכות הופכות לכסף רק אם מנצלים אותן. השדה "ניצול החיסכון בשירות" מאפשר לחשב חיסכון חלקי.</li>
+<li>הפחתת טעויות המשלוח תלויה בעיקר בשינוי העבודה במחסן, ולכן היא כבויה כברירת מחדל ויש לה עלות נפרדת.</li>
+<li>השלב במחסן מתחיל כברירת מחדל בחודש 3. העלות נרשמת מאז, והחיסכון מתחיל רק אחרי חודשיים של פיילוט.</li></ul>
+<h2 style="margin-top:24px">ממה מורכבת עלות השלב במחסן</h2><p>אומדן ולא הצעת מחיר. את הסכומים אפשר לשנות בשדות למעלה.</p>
+<div class="tb"><table><thead><tr><th>הקמה, חד-פעמי</th><th>חישוב</th><th>סכום</th></tr></thead><tbody id="tA"></tbody></table><table><thead><tr><th>תפעול בחודש</th><th>חישוב</th><th>סכום</th></tr></thead><tbody id="tB"></tbody></table></div></div></section></main>
+<div id="bar"><span id="b1"></span><span id="b2"></span></div>
+<script>{
+const $=i=>document.getElementById(i);
+const G=[['פניות שירות',[['inq','פניות בחודש','פניות',500,0,5000,10],['now','זמן טיפול היום','דקות',45,0,180,1],['aft','זמן טיפול אחרי','דקות',27,0,180,1],['rate','עלות שעת נציג','₪',70,0,400,5],['use','ניצול החיסכון בשירות','%',100,0,100,5]]],
+['טעויות משלוח',[['del','משלוחים בחודש','משלוחים',1200,0,10000,50],['e1','שיעור טעויות היום','%',15,0,50,.5],['e2','שיעור טעויות אחרי','%',8,0,50,.5],['ec','עלות כל טעות','₪',280,0,2000,10],['st','חודש התחלת השלב במחסן','חודש',3,1,24,1],['wh','הקמת השלב במחסן','₪',24180,0,200000,1000],['wm','תפעול השלב במחסן בחודש','₪',2250,0,20000,100]]],
+['עלויות ותקופה',[['sh','שעות הקמה','שעות',40,0,400,5],['mh','שעות תחזוקה בחודש','שעות',5,0,80,1],['pr','תעריף שעת הקמה ותחזוקה','₪',150,0,800,10],['sub','מנויים בחודש','₪',100,0,5000,10],['ramp','חודשי הרצה עד חיסכון מלא','חודשים',0,0,12,1],['mon','תקופת החישוב','חודשים',12,1,60,1],['goal','יעד צמצום עלויות','%',40,1,100,1]]]];
+const F=G.flatMap(g=>g[1]),base=Object.fromEntries(F.map(f=>[f[0],f[3]]));base.ship=false;
+const P=[['זהיר',{aft:36,ship:false}],['בסיס',{aft:27,ship:false}],['יעד מלא, כולל משלוחים',{aft:27,ship:true}]];
+let s={...base};
+const A=[['בדיקת כתובת ופריטים, וטופס קצר למחסן','60 שעות × 150 ₪',9000],['סורקי ברקוד','4 × 2,000 ₪',8000],['הדרכה ל-12 נהגים ו-3 מחסנאים','15 × 3 שעות × 70 ₪',3150],['רזרבה לבלתי צפוי','20%',4030]],B=[['בדיקה לפני יציאה','1,200 משלוחים × דקה × 70 ₪ לשעה',1400],['תחזוקה','5 שעות × 150 ₪',750],['מנויים','אומדן',100]];
+const tb=x=>x.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toLocaleString('en-US')} ₪</td></tr>`).join('')+`<tr class="t"><td>סך הכול</td><td></td><td>${x.reduce((a,r)=>a+r[2],0).toLocaleString('en-US')} ₪</td></tr>`;
+$('tA').innerHTML=tb(A);$('tB').innerHTML=tb(B);
+function calc(s){
+ // השלב במחסן: ההקמה והתפעול נרשמים מחודש ההתחלה, והחיסכון מתחיל אחרי חודשיים של פיילוט
+ const sv=s.inq*(s.now-s.aft)/60*s.rate*s.use/100,sh=s.ship?s.del*(s.e1-s.e2)/100*s.ec:0,full=sv+sh;
+ const setup=s.sh*s.pr,run=s.mh*s.pr+s.sub,k=m=>m<=0?0:m<=s.ramp?m/(s.ramp+1):1;
+ let c=-setup,pay=setup>0?null:0,sum=0,save=0,cost=setup;const cum=[];
+ for(let m=1;m<=Math.max(s.mon,240);m++){
+  const on=s.ship&&m>=s.st,get=sv*k(m)+(on?sh*k(m-s.st-1):0),out=run+(on?s.wm+(m===s.st?s.wh:0):0),d=get-out;
+  if(c<0&&c+d>=0)pay=m-1-c/d;c+=d;if(c<0)pay=null;
+  if(m<=s.mon){cum.push(c);sum+=k(m);save+=get;cost+=out}}
+ const now=s.inq*s.now/60*s.rate+s.del*s.e1/100*s.ec,per=sum*s.inq*s.rate/60*s.use/100,all=run+(s.ship?s.wm:0);
+ return{full,cum,pay,save,cost,net:save-cost,roi:cost>0?(save-cost)/cost*100:null,cut:now>0?full/now*100:0,ncut:now>0?(full-all)/now*100:0,be:per>0?cost/per:null}}
+const n=(x,d=0)=>'\u2066'+(+x.toFixed(d)||0).toLocaleString('en-US')+'\u2069',nis=x=>n(x)+' ₪',pc=(x,d)=>n(x,d).replace('\u2069','%\u2069');
+const pt=p=>{if(p===null)return'אין החזר';if(p===0)return'מיידי';const w=Math.round(p*4.345);return p<2?(w<=1?'כשבוע':w===2?'כשבועיים':`כ-${w} שבועות`):`כ-${n(p,1)} חודשים`};
+const per=()=>s.mon===1?'חודש אחד':s.mon===12?'שנה':`${s.mon} חודשים`;
+$('groups').innerHTML=G.map(([t,fs],i)=>`<fieldset><legend>${t}</legend>${fs.map(([k,l,u,,a,b,st])=>`<div class="f"><label for="${k}">${l}</label><div class="v"><input id="${k}" type="number" inputmode="decimal" min="${a}" max="${b}" step="${st}"><span>${u}</span></div></div>`).join('')}${i===1?'<label class="ck"><input type="checkbox" id="ship">לכלול משלוחים</label>':''}${i<2?`<p class="warn" id="w${i}" role="status"></p>`:''}</fieldset>`).join('');
+$('pre').innerHTML='<b>תרחישים:</b>'+P.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+let r;
+function draw(){const el=$('ch'),W=el.clientWidth||600,H=el.clientHeight||150,c=r.cum,hi=Math.max(0,...c),lo=Math.min(0,...c),sp=hi-lo||1,y=v=>6+(hi-v)/sp*(H-30),w=W/c.length,z=y(0),ev=Math.ceil(c.length/12);
+ el.innerHTML=c.map((v,i)=>`<g data-m="${i}"><rect x="${i*w}" y="0" width="${w}" height="${H}" fill="transparent"/><rect x="${i*w+w*.12}" y="${Math.min(y(v),z)}" width="${w*.76}" height="${Math.max(2,Math.abs(y(v)-z))}" rx="2" fill="${v<0?'#f7b754':'#9fd8d1'}"/>${(i+1)%ev?'':`<text x="${i*w+w/2}" y="${H-6}" text-anchor="middle">${i+1}</text>`}</g>`).join('')+`<line x1="0" x2="${W}" y1="${z}" y2="${z}" stroke="#fff"/>`;say(c.length-1)}
+function say(i){$('read').textContent=`בסוף חודש ${i+1}: ${nis(r.cum[i])}`}
+$('ch').addEventListener('pointermove',e=>{const g=e.target.closest('g');if(g)say(+g.dataset.m)});$('ch').addEventListener('pointerleave',()=>say(r.cum.length-1));
+function show(skip){r=calc(s);
+ for(const f of F){if(skip!==f[0])$(f[0]).value=s[f[0]]}$('ship').checked=s.ship;
+ const roi=r.roi===null?'אין עלות':pc(r.roi);
+ $('roiL').textContent=`ROI צפוי, תקופה: ${per()}`;$('roi').textContent=roi;$('net').textContent=nis(r.net);$('pay').textContent=pt(r.pay);$('sav').textContent=nis(r.save);$('cost').textContent=nis(r.cost);
+ $('b1').textContent='ROI '+roi;$('b2').textContent='חיסכון נקי '+nis(r.net);
+ $('gT').textContent=`${r.ncut>=s.goal-.05?'היעד מושג':r.cut>=s.goal-.05?'היעד מושג רק לפני עלויות':'היעד עוד לא מושג'}: ${pc(r.cut,1)}, ובניכוי עלויות ${pc(r.ncut,1)}`;
+ $('gS').textContent=`חיסכון של ${nis(r.full)} בחודש בקצב מלא, לפני עלויות. שיעור הצמצום מחושב מתוך עלות השירות וטעויות המשלוח היום. הפס מציג אותו אחרי ניכוי התחזוקה, המנויים והתפעול החודשיים, בלי ההקמה החד-פעמית, והקו השחור הוא היעד: ${pc(s.goal)}.`;
+ const sc=Math.max(100,r.ncut);$('gB').style.width=Math.max(0,r.ncut)/sc*100+'%';$('gM').style.insetInlineStart=s.goal/sc*100+'%';
+ $('be').textContent=r.be===null?'':`נקודת איזון: חיסכון של ${n(r.be,1)} דקות בפנייה מכסה את העלות`;
+ $('w0').textContent=s.aft>s.now?'הזמן אחרי השינוי גבוה מהיום, ולכן החיסכון שלילי.':'';$('w1').textContent=!s.ship?'':s.e2>s.e1?'שיעור הטעויות אחרי השינוי גבוה מהיום.':!s.wh||!s.wm?'חסרה עלות המחסן: ה-ROI המוצג גבוה מדי.':'';
+ document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',Object.keys(base).every(k=>s[k]==={...base,...P[b.dataset.i][1]}[k])));
+ draw();try{localStorage.setItem('uk-roi3',JSON.stringify(s))}catch{}}
+function load(o){if(o&&typeof o==='object'&&'st'in o)for(const k in base)if(typeof o[k]===typeof base[k])s[k]=o[k]}
+$('groups').addEventListener('input',e=>{const id=e.target.id;if(id==='ship')s.ship=e.target.checked;else{const f=F.find(f=>f[0]===id);let v=Math.min(f[5],Math.max(f[4],parseFloat(e.target.value)||0));if(f[0]==='mon'||f[0]==='ramp')v=Math.round(v);s[f[0]]=v}show(id)});
+$('groups').addEventListener('change',()=>show());
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){s={...base,...P[b.dataset.i][1]};show()}});
+$('info').onclick=()=>{const o=$('notes').hidden;$('notes').hidden=!o;$('info').setAttribute('aria-expanded',o);if(o)$('notes').scrollIntoView()};
+$('reset').onclick=()=>{s={...base};show()};
+$('copy').onclick=async()=>{const t=['מחשבון ROI, אורבן-קיטשן. תקופה: '+per(),...F.map(f=>`${f[1]}: ${s[f[0]]} ${f[2]}`),'חיסכון ממשלוחים: '+(s.ship?'כלול':'לא כלול'),'','ROI: '+$('roi').textContent,'חיסכון נקי: '+nis(r.net),'חיסכון: '+nis(r.save),'עלות: '+nis(r.cost),'החזר השקעה: '+pt(r.pay),$('w0').textContent,$('w1').textContent,'תחזית המבוססת על הנחות, ולא תוצאה.'].join('\n').replace(/[\u2066\u2069]/g,'');try{await navigator.clipboard.writeText(t);$('msg').textContent='הסיכום הועתק'}catch{$('msg').textContent='ההעתקה נחסמה בדפדפן'}setTimeout(()=>$('msg').textContent='',4000)};
+try{load(JSON.parse(localStorage.getItem('uk-roi3')))}catch{}
+const h=window.claude?.hot;h?.snapshot?.(()=>s);const go=d=>{load(d);show();const ro=new ResizeObserver(draw);ro.observe($('ch'))};
+h?.ready?h.ready(go):go(h?.data);
+}</script></body></html>
